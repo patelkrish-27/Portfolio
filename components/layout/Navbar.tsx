@@ -183,7 +183,7 @@ export default function Navbar() {
                     }`}
                 >
                   {link.label}
-                  {isPortfolio && <ChevronDown size={18} />}
+                  {/* {isPortfolio && <ChevronDown size={18} />} */}
                 </motion.button>
               );
             })}
