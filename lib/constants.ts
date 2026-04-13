@@ -105,7 +105,20 @@ export const PROCESS = [
   },
 ];
 
-export const PROJECTS = [
+export type Project = {
+  id: string;
+  title: string;
+  date: string;
+  description: string;
+  tech: string[];
+  github?: string | null;
+  live?: string | null;
+  badge?: string | null;
+  image: string;
+  hasDetail?: boolean;
+};
+
+export const PROJECTS: Project[] = [
   {
     id: "adani",
     title: "Adani Hack Innovate 2026 — Clinker Optimizer",
