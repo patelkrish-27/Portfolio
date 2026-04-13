@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="rgba(29,185,84,0.15)"/>
+      <stop offset="100%" stop-color="rgba(8,8,8,0)"/>
+    </radialGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1" fill="rgba(255,255,255,0.06)"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#080808"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <text x="400" y="190" font-family="sans-serif" font-weight="bold" font-size="36" fill="#1db954" text-anchor="middle">Clinker Optimizer</text>
+  <text x="400" y="240" font-family="sans-serif" font-weight="400" font-size="18" fill="#a0a0a0" text-anchor="middle">Adani Hack Innovate 2026</text>
+  <text x="400" y="290" font-family="sans-serif" font-weight="600" font-size="48" fill="#1db954" text-anchor="middle">🏆</text>
+  <text x="400" y="340" font-family="sans-serif" font-weight="500" font-size="16" fill="#a0a0a0" text-anchor="middle">Mathematical Optimization · Operations Research · Python</text>
+</svg>
