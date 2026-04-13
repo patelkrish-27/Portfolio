@@ -201,13 +201,13 @@ export default function Contact() {
 
       {/* Toast Notifications */}
       {status === "success" && (
-        <div className="fixed top-4 right-4 z-50 bg-accent text-white px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg animate-pulse">
+        <div className="fixed top-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-auto z-50 bg-accent text-white px-4 sm:px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg animate-pulse">
           <CheckCircle2 size={20} />
           Message sent successfully! 🎉
         </div>
       )}
       {status === "error" && (
-        <div className="fixed top-4 right-4 z-50 bg-red-600 text-white px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg">
+        <div className="fixed top-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-auto z-50 bg-red-600 text-white px-4 sm:px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg">
           <XCircle size={20} />
           Something went wrong. Please try again.
         </div>

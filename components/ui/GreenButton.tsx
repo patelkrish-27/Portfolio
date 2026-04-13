@@ -19,7 +19,7 @@ export default function GreenButton({
   type = "button",
   disabled = false,
 }: GreenButtonProps) {
-  const classes = `inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-[0_0_24px_rgba(29,185,84,0.25)] disabled:opacity-50 disabled:cursor-not-allowed ${className}`;
+  const classes = `inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white font-semibold px-5 sm:px-6 py-3 rounded-xl text-sm sm:text-base whitespace-normal text-center transition-all duration-300 hover:shadow-[0_0_24px_rgba(29,185,84,0.25)] disabled:opacity-50 disabled:cursor-not-allowed ${className}`;
 
   if (href) {
     return (

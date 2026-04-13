@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { Sparkles } from "lucide-react";
 import Image from "next/image";
-import { SKILLS } from "@/lib/constants";
 
 /* ── Skill data mapped to /tech_logos/ files ── */
 const SKILLS_FLAT = [
@@ -103,7 +102,7 @@ export default function Skills() {
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* ── Badge ── */}
-        <div className="flex justify-center mb-14">
+        <div className="flex justify-center mb-10 sm:mb-14">
           <span
             data-sk="badge"
             className="inline-flex items-center gap-2 bg-[#1db954]/10
@@ -117,11 +116,9 @@ export default function Skills() {
         </div>
 
         {/* ── Bento Grid of Skill Tiles ── */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 grid-flow-dense">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-3 sm:gap-4 grid-flow-dense">
           {SKILLS_FLAT.map(({ name, icon }, idx) => {
             // Apply col-span-2 to specific high-priority skills (e.g., JavaScript, React.js, Node.js, Next.js)
-            const isSpan2 = ["expo", "JavaScript", "Flutter", "Next.js"].includes(name);
-
             // Assuming 4 items per row on desktop: Row 2 is idx 4-7, Row 4 is idx 12-15
             const isRow2Or4 = (idx >= 4 && idx <= 7) || (idx >= 12 && idx <= 15);
 
@@ -129,14 +126,14 @@ export default function Skills() {
               <div
                 key={name}
                 className={`skill-card group relative flex flex-row justify-center items-center gap-4
-                           w-full h-18 rounded-full
+                           w-full min-h-16 sm:min-h-18 rounded-2xl sm:rounded-full px-4
                            bg-gradient-to-b from-white/[0.06] to-transparent
                            border border-white/10 backdrop-blur-md
                            cursor-default overflow-hidden opacity-0
                            transition-all duration-500
                            hover:border-[#1db954]/60
                            hover:shadow-[0_12px_40px_-10px_rgba(29,185,84,0.4)]
-                           md:col-span-2 ${isRow2Or4 ? "lg:translate-x-20" : ""}`}
+                           ${isRow2Or4 ? "lg:translate-x-12" : ""}`}
               >
                 {/* Shimmer sweep on hover */}
                 <div
@@ -163,7 +160,7 @@ export default function Skills() {
                 </div>
 
                 {/* Skill name */}
-                <span className="text-[15px] sm:text-lg font-bold text-white/80 tracking-wide transition-colors duration-300 group-hover:text-white">
+                <span className="min-w-0 text-[15px] sm:text-lg font-bold text-white/80 tracking-wide transition-colors duration-300 group-hover:text-white break-words">
                   {name}
                 </span>
               </div>

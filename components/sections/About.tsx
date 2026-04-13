@@ -10,7 +10,7 @@ function Pill({ children }: { children: React.ReactNode }) {
   return (
     <span
       className="pill-item inline-flex items-center bg-[#1db954]/10 text-[#1db954]
-                 border border-[#1db954]/20 px-2.5 py-0.5 rounded-md text-base
+                 border border-[#1db954]/20 px-2.5 py-0.5 rounded-md text-sm sm:text-base
                  font-medium mx-0.5 leading-snug opacity-0"
     >
       {children}
@@ -23,7 +23,7 @@ function BioWithPills() {
   return (
     <p
       data-ab="bio"
-      className="text-white/70 text-lg leading-[1.85] font-light opacity-0"
+      className="text-white/70 text-base sm:text-lg leading-[1.85] font-light opacity-0"
     >
       {parts.map((part, i) =>
         part.startsWith("[") && part.endsWith("]") ? (
@@ -150,7 +150,7 @@ export default function About() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" className="relative py-28 bg-[#000]">
+    <section ref={sectionRef} id="about" className="relative py-20 sm:py-28 bg-[#000]">
 
       {/* Faint top glow */}
       <div
@@ -180,14 +180,14 @@ export default function About() {
         {/* ── Section heading ── */}
         <h2
           data-ab="heading"
-          className="text-4xl sm:text-5xl lg:text-6xl font-extrabold
+          className="text-3xl sm:text-5xl lg:text-6xl font-extrabold
                      tracking-tight text-white mb-14 opacity-0"
         >
           About Me<span className="text-[#1db954]">.</span>
         </h2>
 
         {/* ── Two-column layout ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 sm:gap-12 items-start">
 
           {/* Left — Bio (60%) */}
           <div className="lg:col-span-3 flex flex-col gap-8">
@@ -214,7 +214,9 @@ export default function About() {
            <div className="lg:col-span-2 flex flex-col gap-5">
             <div className="grid grid-cols-2 gap-3">
               {ABOUT_INFO.map(({ icon, label, value }, i) => {
-                const IconComponent = (LucideIcons as any)[icon];
+                const IconComponent = LucideIcons[
+                  icon as keyof typeof LucideIcons
+                ] as React.ComponentType<{ size?: number; className?: string }> | undefined;
                 return (
                   <div
                     key={label}
@@ -226,7 +228,7 @@ export default function About() {
                     <p className="text-white/40 text-[10px] font-semibold tracking-widest uppercase">
                       {label}
                     </p>
-                    <p className="text-white font-semibold text-sm leading-snug">
+                    <p className="text-white font-semibold text-sm leading-snug break-all">
                       {value}
                     </p>
                   </div>

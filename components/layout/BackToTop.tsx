@@ -26,7 +26,7 @@ export default function BackToTop() {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-8 right-8 z-50 w-12 h-12 flex items-center justify-center group"
+      className="fixed bottom-5 right-4 sm:bottom-8 sm:right-8 z-50 w-12 h-12 flex items-center justify-center group"
       aria-label="Back to top"
     >
       {/* Progress ring */}

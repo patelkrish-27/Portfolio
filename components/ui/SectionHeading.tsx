@@ -17,7 +17,7 @@ export default function SectionHeading({ title }: SectionHeadingProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className="text-4xl md:text-5xl font-bold text-white mb-12"
+      className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-10 sm:mb-12"
     >
       {mainText}
       <span className="text-accent">{lastChar}</span>

@@ -15,7 +15,7 @@ export default function OutlineButton({
   className = "",
   target,
 }: OutlineButtonProps) {
-  const classes = `inline-flex items-center justify-center gap-2 border border-accent text-accent hover:bg-accent hover:text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-[0_0_24px_rgba(29,185,84,0.25)] ${className}`;
+  const classes = `inline-flex items-center justify-center gap-2 border border-accent text-accent hover:bg-accent hover:text-white font-semibold px-5 sm:px-6 py-3 rounded-xl text-sm sm:text-base whitespace-normal text-center transition-all duration-300 hover:shadow-[0_0_24px_rgba(29,185,84,0.25)] ${className}`;
 
   if (href) {
     return (

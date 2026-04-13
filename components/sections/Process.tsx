@@ -39,9 +39,9 @@ export default function Process() {
           className="relative"
         >
           {/* Connecting line (desktop) */}
-          <div className="hidden md:block absolute top-10 left-[10%] right-[10%] h-0.5 border-t-2 border-dashed border-accent/30" />
+          <div className="hidden lg:block absolute top-10 left-[10%] right-[10%] h-0.5 border-t-2 border-dashed border-accent/30" />
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {PROCESS.map((step) => {
               const Icon = iconMap[step.icon] || Code2;
               return (

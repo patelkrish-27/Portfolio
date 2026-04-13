@@ -38,7 +38,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 sm:pt-20"
     >
       {/* Radial green glow — top */}
       <div
@@ -50,7 +50,7 @@ export default function Hero() {
       />
 
       {/* Concentric ring circles — static, dense, full-width */}
-      <div className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vw] md:w-[100vw] h-[150vh] md:h-[100vh] z-0 pointer-events-none flex items-center justify-center scale-[1.2] md:scale-100">
         {/* Central green radial glow */}
         <div
           className="absolute rounded-full"
@@ -76,16 +76,16 @@ export default function Hero() {
       </div>
 
       {/* Centered content */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 flex flex-col items-center text-center">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-14 sm:py-20 flex flex-col items-center text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="flex flex-col items-center"
         >
-          <p className="text-text-muted text-xl font-light mb-2">Hi, I&apos;m</p>
+          <p className="text-text-muted text-base sm:text-xl font-light mb-2">Hi, I&apos;m</p>
 
-          <h1 className="text-[2.5rem] leading-[1.15] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-4">
+          <h1 className="text-[2rem] leading-[1.15] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-4">
             {PERSONAL.name}
             <br />
             <span
@@ -100,13 +100,13 @@ export default function Hero() {
 
           {/* Typewriter */}
           <div className="mt-2 h-10 flex items-center justify-center">
-            <span className="text-2xl md:text-3xl font-medium text-accent">
+            <span className="text-xl sm:text-2xl md:text-3xl font-medium text-accent">
               {displayText}
             </span>
-            <span className="text-2xl md:text-3xl text-accent animate-pulse ml-0.5">|</span>
+            <span className="text-xl sm:text-2xl md:text-3xl text-accent animate-pulse ml-0.5">|</span>
           </div>
 
-          <p className="text-text-muted text-lg max-w-xl mt-4">
+          <p className="text-text-muted text-base sm:text-lg max-w-xl mt-4">
             {PERSONAL.shortBio}
           </p>
 
@@ -115,7 +115,7 @@ export default function Hero() {
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: "spring", stiffness: 200, delay: 1 }}
-            className="flex flex-wrap gap-4 mt-8 justify-center"
+            className="flex flex-wrap gap-3 sm:gap-4 mt-8 justify-center"
           >
             <GreenButton
               onClick={() =>

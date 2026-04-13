@@ -13,7 +13,7 @@ export default function Timeline() {
 
         <div className="relative">
           {/* Center line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-accent/20 md:-translate-x-px" />
+          <div className="absolute left-4 lg:left-1/2 top-0 bottom-0 w-0.5 bg-accent/20 lg:-translate-x-px" />
 
           <div className="space-y-12">
             {TIMELINE.map((entry, index) => {
@@ -25,18 +25,18 @@ export default function Timeline() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className={`relative flex flex-col md:flex-row items-start md:items-center ${
-                    isLeft ? "md:flex-row" : "md:flex-row-reverse"
+                  className={`relative flex flex-col lg:flex-row items-start lg:items-center ${
+                    isLeft ? "lg:flex-row" : "lg:flex-row-reverse"
                   }`}
                 >
                   {/* Green dot */}
-                  <div className="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-accent border-2 border-accent/50 -translate-x-1/2 mt-6 md:mt-0 z-10" />
+                  <div className="absolute left-4 lg:left-1/2 w-4 h-4 rounded-full bg-accent border-2 border-accent/50 -translate-x-1/2 mt-6 lg:mt-0 z-10" />
 
                   {/* Spacer for the side without content */}
-                  <div className="hidden md:block md:w-1/2" />
+                  <div className="hidden lg:block lg:w-1/2" />
 
                   {/* Card */}
-                  <div className={`ml-10 md:ml-0 md:w-1/2 ${isLeft ? "md:pr-12" : "md:pl-12"}`}>
+                  <div className={`ml-10 lg:ml-0 lg:w-1/2 ${isLeft ? "lg:pr-12" : "lg:pl-12"}`}>
                     {/* Date badge */}
                     <span className="inline-block bg-accent/10 border border-accent/30 text-accent text-xs font-semibold px-3 py-1 rounded-full mb-3">
                       {entry.date}
