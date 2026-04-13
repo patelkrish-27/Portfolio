@@ -37,7 +37,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${spaceGrotesk.variable} antialiased`}>
       <body
-        className="min-h-screen flex flex-col"
+        className="min-h-screen flex flex-col bg-bg text-text-primary"
         style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
         suppressHydrationWarning
       >
