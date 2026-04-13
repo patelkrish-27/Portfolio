@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Sparkles } from "lucide-react";
 import Image from "next/image";
+import { SKILLS } from "@/lib/constants";
 
 /* ── Skill data mapped to /tech_logos/ files ── */
 const SKILLS_FLAT = [
@@ -63,6 +64,16 @@ export default function Skills() {
         delay: anime.stagger(55, { grid: [4, 5], from: "first" }),
         easing: "easeOutElastic(1, .7)",
       }, "-=200");
+
+      // Language Pills — staggered pop
+      tl.add({
+        targets: section.querySelectorAll(".skill-pill"),
+        opacity: [0, 1],
+        scale: [0.75, 1],
+        duration: 550,
+        delay: anime.stagger(30),
+        easing: "spring(1, 80, 10, 0)",
+      }, "-=400");
     };
 
     const observer = new IntersectionObserver(
@@ -106,23 +117,26 @@ export default function Skills() {
         </div>
 
         {/* ── Bento Grid of Skill Tiles ── */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 grid-flow-dense">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 grid-flow-dense">
           {SKILLS_FLAT.map(({ name, icon }, idx) => {
             // Apply col-span-2 to specific high-priority skills (e.g., JavaScript, React.js, Node.js, Next.js)
-            const isSpan2 = ["React.js", "JavaScript", "Node.js", "Next.js"].includes(name);
-            
+            const isSpan2 = ["expo", "JavaScript", "Flutter", "Next.js"].includes(name);
+
+            // Assuming 4 items per row on desktop: Row 2 is idx 4-7, Row 4 is idx 12-15
+            const isRow2Or4 = (idx >= 4 && idx <= 7) || (idx >= 12 && idx <= 15);
+
             return (
               <div
                 key={name}
-                className={`skill-card group relative flex flex-col justify-center items-center gap-3
-                           w-full h-32 rounded-2xl
+                className={`skill-card group relative flex flex-row justify-center items-center gap-4
+                           w-full h-18 rounded-full
                            bg-gradient-to-b from-white/[0.06] to-transparent
                            border border-white/10 backdrop-blur-md
                            cursor-default overflow-hidden opacity-0
                            transition-all duration-500
                            hover:border-[#1db954]/60
                            hover:shadow-[0_12px_40px_-10px_rgba(29,185,84,0.4)]
-                           ${isSpan2 ? "md:col-span-2" : ""}`}
+                           md:col-span-2 ${isRow2Or4 ? "lg:translate-x-20" : ""}`}
               >
                 {/* Shimmer sweep on hover */}
                 <div
@@ -135,10 +149,10 @@ export default function Skills() {
 
                 {/* Tech logo */}
                 <div
-                  className="relative w-10 h-10 shrink-0
+                  className="relative w-6 h-6 shrink-0
                              transition-transform duration-500
                              group-hover:scale-110
-                             group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]"
+                             group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.4)] bg-slate-800 rounded-lg p-4"
                 >
                   <Image
                     src={icon}
@@ -149,17 +163,36 @@ export default function Skills() {
                 </div>
 
                 {/* Skill name */}
-                <span
-                  className="text-sm font-bold text-white/80
-                             tracking-wide transition-colors duration-300
-                             group-hover:text-white text-center"
-                >
+                <span className="text-[15px] sm:text-lg font-bold text-white/80 tracking-wide transition-colors duration-300 group-hover:text-white">
                   {name}
                 </span>
               </div>
             );
           })}
         </div>
+
+        {/* ── Categorized Skills (Language Pills) ── */}
+        {/* <div className="mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
+          {Object.entries(SKILLS).map(([category, skills]) => (
+            <div key={category} className="flex flex-col gap-4">
+              <h3 className="text-white/50 text-xs font-semibold tracking-[0.15em] uppercase border-b border-white/10 pb-3">
+                {category}
+              </h3>
+              <div className="flex flex-wrap gap-2.5">
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="skill-pill inline-flex items-center justify-center bg-white/5 border border-white/10
+                               text-white/80 px-3.5 py-1.5 rounded-lg text-sm transition-all duration-300
+                               hover:bg-white/10 hover:text-white hover:border-[#1db954]/40 hover:-translate-y-0.5 cursor-default opacity-0"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div> */}
       </div>
     </section>
   );

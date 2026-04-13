@@ -1,5 +1,8 @@
 export const PERSONAL = {
   name: "Krish Patel",
+  title: "Software Developer.",
+  shortBio: "Transforming ideas into scalable, performant digital products.",
+  aboutBio: "I'm an innovative [Computer Engineering] student with strong programming skills and hands-on experience in [mobile app development], [web development], and [IoT solutions]. I build with [React Native], [Next.js], and [Node.js] — crafting digital products that are fast, scalable, and delightful to use. My work spans from production mobile apps to prize-winning [mathematical optimization] and embedded [ESP32] systems. I'm always chasing clean code and meaningful impact.",
   email: "krishpatel27x@gmail.com",
   phone: "+91-951-214-0159",
   location: "Vadodara, Gujarat – 390008",
@@ -20,11 +23,11 @@ export const NAV_LINKS = [
 ];
 
 export const ABOUT_INFO = [
-  { icon: "User", label: "Name", value: "Krish Patel" },
-  { icon: "Mail", label: "Email", value: "krishpatel27x@gmail.com" },
-  { icon: "Phone", label: "Phone", value: "+91-951-214-0159" },
-  { icon: "MapPin", label: "Location", value: "Vadodara, Gujarat – 390008" },
-  { icon: "GraduationCap", label: "Education", value: "B.Tech in Computer Science & Engineering" },
+  { icon: "User", label: "NAME", value: "Krish Patel" },
+  { icon: "Mail", label: "EMAIL", value: "krishpatel27x@gmail.com" },
+  { icon: "Phone", label: "PHONE", value: "+91-951-214-0159" },
+  { icon: "MapPin", label: "LOCATION", value: "Vadodara, Gujarat" },
+  { icon: "GraduationCap", label: "DEGREE", value: "B.Tech in CSE" },
 ];
 
 export const SERVICES = [
@@ -136,7 +139,7 @@ export const PROJECTS = [
       "Freelance live production website — fully responsive, SEO-optimized, deployed for a travel agency client.",
     tech: ["HTML", "CSS", "JavaScript", "React.js"],
     github: null,
-    live: "https://5starjourney.in",
+    // live: "https://5starjourney.in",
     badge: null,
     image: "/5starjourney.png",
   },
@@ -228,8 +231,8 @@ export const CONTACT_INFO = [
 ];
 
 export const TYPEWRITER_ROLES = [
-  "Full-Stack Developer",
-  "React Native Developer",
-  "IoT Enthusiast",
+  "Software Developer",
+  "Web Developer",
+  "App Developer",
   "Problem Solver",
 ];

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import GreenButton from "@/components/ui/GreenButton";
 import OutlineButton from "@/components/ui/OutlineButton";
-import { TYPEWRITER_ROLES } from "@/lib/constants";
+import { TYPEWRITER_ROLES, PERSONAL } from "@/lib/constants";
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -86,7 +86,7 @@ export default function Hero() {
           <p className="text-text-muted text-xl font-light mb-2">Hi, I&apos;m</p>
 
           <h1 className="text-[2.5rem] leading-[1.15] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-4">
-            Krish Patel
+            {PERSONAL.name}
             <br />
             <span
               className="text-transparent bg-clip-text"
@@ -94,7 +94,7 @@ export default function Hero() {
                 backgroundImage: "linear-gradient(to right, #ffffff, #1db954, #059669)",
               }}
             >
-              IoT Enthusiast.
+              {PERSONAL.title}
             </span>
           </h1>
 
@@ -107,7 +107,7 @@ export default function Hero() {
           </div>
 
           <p className="text-text-muted text-lg max-w-xl mt-4">
-            Transforming ideas into scalable, performant digital products.
+            {PERSONAL.shortBio}
           </p>
 
           {/* CTAs */}
