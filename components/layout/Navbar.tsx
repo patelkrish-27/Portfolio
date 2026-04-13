@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { NAV_LINKS } from "@/lib/constants";
 
 export default function Navbar() {
@@ -98,7 +98,6 @@ export default function Navbar() {
                   rounded-full px-2 py-2 gap-2 h-[52px]">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href.replace("#", "");
-              const isPortfolio = link.label === "Portfolio";
 
               return (
                 <button
@@ -112,14 +111,6 @@ export default function Navbar() {
                     }`}
                 >
                   {link.label}
-
-                  {isPortfolio && (
-                    <ChevronDown
-                      size={16}
-                      className={`transition-all duration-300 
-              ${isActive ? "text-[#1db954]" : "text-white/60 group-hover:text-white"}`}
-                    />
-                  )}
                 </button>
               );
             })}
@@ -169,7 +160,6 @@ export default function Navbar() {
             className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-5 px-6 lg:hidden"
           >
             {NAV_LINKS.map((link, i) => {
-              const isPortfolio = link.label === "Portfolio";
               return (
                 <motion.button
                   key={link.href}
@@ -183,7 +173,6 @@ export default function Navbar() {
                     }`}
                 >
                   {link.label}
-                  {/* {isPortfolio && <ChevronDown size={18} />} */}
                 </motion.button>
               );
             })}
