@@ -208,7 +208,7 @@ export const TIMELINE = [
   {
     date: "2022–2025",
     type: "🎓 Education",
-    title: "B.Tech in Computer Science & Engineering",
+    title: "Diploma in Computer Science & Engineering",
     org: "MSU Polytechnic, Vadodara",
     detail: "Scored up to 82.3%. Coursework in programming, networks, embedded systems.",
   },

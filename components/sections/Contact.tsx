@@ -47,27 +47,28 @@ export default function Contact() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("sending");
 
+    const formData = new FormData(e.currentTarget);
+    formData.append("access_key", "d79b4708-263d-4fe2-a7e9-011cc8cedf99");
+
     try {
-      const emailjs = await import("@emailjs/browser");
-      await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "YOUR_SERVICE_ID",
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "YOUR_TEMPLATE_ID",
-        {
-          from_name: form.fullName,
-          from_email: form.email,
-          phone: form.phone,
-          subject: form.subject,
-          message: form.message,
-        },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "YOUR_PUBLIC_KEY"
-      );
-      setStatus("success");
-      setForm({ fullName: "", email: "", phone: "", subject: "", message: "" });
-      setTimeout(() => setStatus("idle"), 4000);
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setStatus("success");
+        setForm({ fullName: "", email: "", phone: "", subject: "", message: "" });
+        setTimeout(() => setStatus("idle"), 4000);
+      } else {
+        setStatus("error");
+        setTimeout(() => setStatus("idle"), 4000);
+      }
     } catch {
       setStatus("error");
       setTimeout(() => setStatus("idle"), 4000);
