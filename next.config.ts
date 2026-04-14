@@ -17,7 +17,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  transpilePackages: ["react-leetcode"],
 };
 
 export default nextConfig;
