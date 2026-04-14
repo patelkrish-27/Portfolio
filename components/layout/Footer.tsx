@@ -25,7 +25,7 @@ export default function Footer() {
               <a
                 href={PERSONAL.github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 className="border border-border-subtle rounded-full p-2.5 text-text-muted hover:border-accent hover:text-accent transition-all duration-300"
               >
                 <GithubIcon size={18} />
@@ -33,7 +33,7 @@ export default function Footer() {
               <a
                 href={PERSONAL.linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 className="border border-border-subtle rounded-full p-2.5 text-text-muted hover:border-accent hover:text-accent transition-all duration-300"
               >
                 <LinkedinIcon size={18} />
@@ -41,7 +41,7 @@ export default function Footer() {
               <a
                 href={PERSONAL.whatsapp}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 className="border border-border-subtle rounded-full p-2.5 text-text-muted hover:border-accent hover:text-accent transition-all duration-300"
               >
                 <WhatsappIcon size={18} />

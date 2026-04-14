@@ -1,0 +1,23 @@
+{
+  "name": "Krish Patel Portfolio",
+  "short_name": "Krish",
+  "description": "Portfolio of Krish Patel — Full-Stack & Mobile Developer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#18181B",
+  "theme_color": "#1db954",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

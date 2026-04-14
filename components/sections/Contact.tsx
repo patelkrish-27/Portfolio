@@ -116,7 +116,7 @@ export default function Contact() {
                     key={info.label}
                     href={info.href}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer me"
                     className="block"
                   >
                     {content}
@@ -135,50 +135,70 @@ export default function Contact() {
             transition={{ duration: 0.5 }}
           >
             <form onSubmit={handleSubmit} className="space-y-5">
-              <input
-                type="text"
-                name="fullName"
-                placeholder="Full Name"
-                value={form.fullName}
-                onChange={handleChange}
-                required
-                className={inputClasses}
-              />
-              <input
-                type="email"
-                name="email"
-                placeholder="Email Address"
-                value={form.email}
-                onChange={handleChange}
-                required
-                className={inputClasses}
-              />
-              <input
-                type="text"
-                name="phone"
-                placeholder="Phone Number (optional)"
-                value={form.phone}
-                onChange={handleChange}
-                className={inputClasses}
-              />
-              <input
-                type="text"
-                name="subject"
-                placeholder="Subject"
-                value={form.subject}
-                onChange={handleChange}
-                required
-                className={inputClasses}
-              />
-              <textarea
-                name="message"
-                placeholder="Your Message"
-                value={form.message}
-                onChange={handleChange}
-                required
-                rows={4}
-                className={`${inputClasses} resize-none`}
-              />
+              <div>
+                <label htmlFor="fullName" className="sr-only">Full Name</label>
+                <input
+                  id="fullName"
+                  type="text"
+                  name="fullName"
+                  placeholder="Full Name"
+                  value={form.fullName}
+                  onChange={handleChange}
+                  required
+                  className={inputClasses}
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className="sr-only">Email Address</label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  placeholder="Email Address"
+                  value={form.email}
+                  onChange={handleChange}
+                  required
+                  className={inputClasses}
+                />
+              </div>
+              <div>
+                <label htmlFor="phone" className="sr-only">Phone Number (optional)</label>
+                <input
+                  id="phone"
+                  type="text"
+                  name="phone"
+                  placeholder="Phone Number (optional)"
+                  value={form.phone}
+                  onChange={handleChange}
+                  className={inputClasses}
+                />
+              </div>
+              <div>
+                <label htmlFor="subject" className="sr-only">Subject</label>
+                <input
+                  id="subject"
+                  type="text"
+                  name="subject"
+                  placeholder="Subject"
+                  value={form.subject}
+                  onChange={handleChange}
+                  required
+                  className={inputClasses}
+                />
+              </div>
+              <div>
+                <label htmlFor="message" className="sr-only">Your Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Your Message"
+                  value={form.message}
+                  onChange={handleChange}
+                  required
+                  rows={4}
+                  className={`${inputClasses} resize-none`}
+                />
+              </div>
               <GreenButton
                 type="submit"
                 className="w-full"

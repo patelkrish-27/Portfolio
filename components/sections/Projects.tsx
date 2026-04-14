@@ -46,7 +46,7 @@ export default function Projects() {
                 <div className="relative aspect-video overflow-hidden">
                   <Image
                     src={project.image}
-                    alt={project.title}
+                    alt={project.altText || project.title}
                     fill
                     className="object-cover transition-transform duration-500 hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 50vw"

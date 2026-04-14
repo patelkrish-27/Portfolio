@@ -4,7 +4,7 @@ export const PERSONAL = {
   shortBio: "Transforming ideas into scalable, performant digital products.",
   aboutBio: "I'm an innovative [Computer Engineering] student with strong programming skills and hands-on experience in [mobile app development], [web development], and [IoT solutions]. I build with [React Native], [Next.js], and [Node.js] — crafting digital products that are fast, scalable, and delightful to use. My work spans from production mobile apps to prize-winning [mathematical optimization] and embedded [ESP32] systems. I'm always chasing clean code and meaningful impact.",
   email: "krishpatel27x@gmail.com",
-  phone: "+91-951-214-0159",
+  phone: "+91-***-***-0159",
   location: "Vadodara, Gujarat – 390008",
   github: "https://github.com/patelkrish-27",
   linkedin: "https://www.linkedin.com/in/krish-patel-08209a29a",
@@ -25,7 +25,7 @@ export const NAV_LINKS = [
 export const ABOUT_INFO = [
   { icon: "User", label: "NAME", value: "Krish Patel" },
   { icon: "Mail", label: "EMAIL", value: "krishpatel27x@gmail.com" },
-  { icon: "Phone", label: "PHONE", value: "+91-951-214-0159" },
+  { icon: "Phone", label: "PHONE", value: "+91-***-***-0159" },
   { icon: "MapPin", label: "LOCATION", value: "Vadodara, Gujarat" },
   { icon: "GraduationCap", label: "DEGREE", value: "B.Tech in CSE" },
 ];
@@ -116,6 +116,7 @@ export type Project = {
   badge?: string | null;
   image: string;
   hasDetail?: boolean;
+  altText: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -130,6 +131,7 @@ export const PROJECTS: Project[] = [
     live: null,
     badge: "🏆 2nd Prize — ₹50,000",
     image: "/adani.svg",
+    altText: "Adani Hack Innovate 2026 Clinker Optimizer Architecture",
   },
   {
     id: "webby",
@@ -143,6 +145,7 @@ export const PROJECTS: Project[] = [
     badge: null,
     image: "/webby.png",
     hasDetail: true,
+    altText: "Webby Restaurant Discovery App Interface Screenshot",
   },
   {
     id: "fivestar",
@@ -155,6 +158,7 @@ export const PROJECTS: Project[] = [
     // live: "https://5starjourney.in",
     badge: null,
     image: "/5starjourney.png",
+    altText: "5starjourney.in Travel Agency Website Homepage",
   },
   {
     id: "ismart",
@@ -167,6 +171,7 @@ export const PROJECTS: Project[] = [
     live: null,
     badge: null,
     image: "/iSmart.png",
+    altText: "iSmart Smart Switches Mobile App Dashboard Interface",
   },
   {
     id: "callmyhero",
@@ -179,6 +184,7 @@ export const PROJECTS: Project[] = [
     live: null,
     badge: "🏆 Best App — CodeDay",
     image: "/callmyhero.png",
+    altText: "CallMyHero Emergency Assistance App Mobile View",
   },
 ];
 
@@ -236,11 +242,11 @@ export const TIMELINE = [
 
 export const CONTACT_INFO = [
   { icon: "Mail", label: "Email", value: "krishpatel27x@gmail.com", href: "mailto:krishpatel27x@gmail.com" },
-  { icon: "Phone", label: "Phone", value: "+91-951-214-0159", href: "tel:+919512140159" },
+  { icon: "Phone", label: "Phone", value: "+91-***-***-0159", href: "tel:+919512140159" },
   { icon: "MapPin", label: "Location", value: "Vadodara, Gujarat – 390008", href: null },
   { icon: "Github", label: "GitHub", value: "patelkrish-27", href: "https://github.com/patelkrish-27" },
   { icon: "Linkedin", label: "LinkedIn", value: "krish-patel-08209a29a", href: "https://www.linkedin.com/in/krish-patel-08209a29a" },
-  { icon: "MessageCircle", label: "WhatsApp", value: "+91-951-214-0159", href: "https://wa.me/919512140159" },
+  { icon: "MessageCircle", label: "WhatsApp", value: "+91-***-***-0159", href: "https://wa.me/919512140159" },
 ];
 
 export const TYPEWRITER_ROLES = [
