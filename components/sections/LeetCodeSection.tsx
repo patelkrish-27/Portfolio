@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
+import DotGrid from "@/components/ui/DotGrid";
 
 interface LeetCodeData {
   solvedProblem: number;
@@ -279,7 +280,8 @@ export default function LeetCodeSection() {
 
   return (
     <section id="leetcode" className="relative py-24 bg-bg overflow-hidden flex justify-center">
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <DotGrid absolute />
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
          <motion.div 
             initial={{ opacity: 0, y: 30 }} 
             whileInView={{ opacity: 1, y: 0 }} 

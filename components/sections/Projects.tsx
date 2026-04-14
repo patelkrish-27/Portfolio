@@ -10,6 +10,7 @@ import PillTag from "@/components/ui/PillTag";
 import GreenButton from "@/components/ui/GreenButton";
 import OutlineButton from "@/components/ui/OutlineButton";
 import { PROJECTS } from "@/lib/constants";
+import DotGrid from "@/components/ui/DotGrid";
 
 const container = {
   hidden: { opacity: 0 },
@@ -27,7 +28,8 @@ const item = {
 export default function Projects() {
   return (
     <section id="projects" className="relative py-24 bg-bg-alt">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <DotGrid absolute />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading title="Featured Work." />
 
         <motion.div

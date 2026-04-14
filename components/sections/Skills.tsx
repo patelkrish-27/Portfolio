@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Sparkles } from "lucide-react";
 import Image from "next/image";
+import DotGrid from "@/components/ui/DotGrid";
 
 /* ── Skill data mapped to /tech_logos/ files ── */
 const SKILLS_FLAT = [
@@ -91,6 +92,7 @@ export default function Skills() {
 
   return (
     <section ref={sectionRef} id="skills" className="relative py-28 bg-[#000]">
+      <DotGrid absolute />
       {/* Faint green glow */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] pointer-events-none"

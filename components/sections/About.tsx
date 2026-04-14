@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import * as LucideIcons from "lucide-react";
 import { Download, Sparkles } from "lucide-react";
 import { ABOUT_INFO, PERSONAL } from "@/lib/constants";
+import DotGrid from "@/components/ui/DotGrid";
 
 /* ─────────────────────── sub-components ───────────────────── */
 function Pill({ children }: { children: React.ReactNode }) {
@@ -151,6 +152,7 @@ export default function About() {
 
   return (
     <section ref={sectionRef} id="about" className="relative py-20 sm:py-28 bg-[#000]">
+      <DotGrid absolute />
 
       {/* Faint top glow */}
       <div

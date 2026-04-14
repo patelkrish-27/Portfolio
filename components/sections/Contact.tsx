@@ -16,6 +16,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
 import GreenButton from "@/components/ui/GreenButton";
 import { CONTACT_INFO } from "@/lib/constants";
+import DotGrid from "@/components/ui/DotGrid";
 
 const lucideIconMap: Record<string, React.ElementType> = {
   Mail,
@@ -80,7 +81,8 @@ export default function Contact() {
 
   return (
     <section id="contact" className="relative py-24 bg-bg-alt">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <DotGrid absolute />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading title="Get In Touch." />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">

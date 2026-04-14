@@ -6,6 +6,7 @@ import {GitHubCalendar} from 'react-github-calendar';
 import anime from "animejs";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
+import DotGrid from "@/components/ui/DotGrid";
 
 export default function GithubContributions() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -44,7 +45,8 @@ export default function GithubContributions() {
 
   return (
     <section id="github-activity" className="relative py-24 bg-bg-alt overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <DotGrid absolute />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Animation */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
