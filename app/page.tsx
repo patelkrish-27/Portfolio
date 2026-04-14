@@ -5,6 +5,7 @@ import Skills from "@/components/sections/Skills";
 import Process from "@/components/sections/Process";
 import Projects from "@/components/sections/Projects";
 import Timeline from "@/components/sections/Timeline";
+import GithubContributions from "@/components/sections/GithubContributions";
 import Contact from "@/components/sections/Contact";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <Process />
       <Projects />
       <Timeline />
+      <GithubContributions />
       <Contact />
     </>
   );
