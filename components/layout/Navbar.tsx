@@ -50,8 +50,7 @@ export default function Navbar() {
   return (
     <>
       <nav
-        // className={`fixed top-5 left-0 right-0 z-50 transition-all duration-300 bg-transparent`}
-        className={`fixed top-0 py-3 left-0 right-0 z-50 border-b transition-all duration-300 ${scrolled
+        className={`fixed top-0 py-3 left-0 w-full max-w-[100vw] z-50 border-b transition-all duration-300 ${scrolled
           ? "backdrop-blur-md bg-black/60 border-white/10 shadow-lg"
           : "bg-transparent border-transparent"
           }`}
@@ -59,7 +58,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
 
           {/* Logo — green square with black K */}
-          <div className="relative">
+          <div className="relative shrink-0">
             <button
               onClick={() => handleNavClick("#hero")}
               aria-label="Back to top"
@@ -136,13 +135,13 @@ export default function Navbar() {
             </span>
           </button>
           {/* Mobile hamburger */}
-          {/* Mobile hamburger — FIXED */}
+
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="lg:hidden inline-flex items-center justify-center 
-    w-10 h-10 rounded-full
+    w-10 h-10 rounded-full shrink-0
     bg-white/10 border border-white/20 backdrop-blur-sm
-    text-white hover:bg-white/20 transition-all duration-200"
+    text-white hover:bg-white/20 transition-all duration-200 z-40 relative mr-2 sm:mr-0"
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
@@ -157,7 +156,7 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-5 px-6 lg:hidden"
+            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-5 px-6 lg:hidden max-w-[100vw]"
           >
             {NAV_LINKS.map((link, i) => {
               return (
