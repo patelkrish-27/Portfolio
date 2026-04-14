@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return [
+      {
+        source: "/leetcode",
+        destination: "https://leetcode.com/graphql",
+      },
+    ];
+  },
+  transpilePackages: ["react-leetcode"],
 };
 
 export default nextConfig;
