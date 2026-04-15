@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/layout/BackToTop";
 import DotGrid from "@/components/ui/DotGrid";
+import GraffitiCursor from "@/components/ui/GraffitiCursor";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -90,6 +91,7 @@ export default function RootLayout({
             JavaScript is disabled in your browser. Some interactive features of this portfolio may not work correctly. Please enable JavaScript for the complete experience.
           </div>
         </noscript>
+        <GraffitiCursor />
         <DotGrid />
         <Navbar />
         <main className="flex-1">{children}</main>
