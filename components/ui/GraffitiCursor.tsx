@@ -22,6 +22,14 @@ export default function GraffitiCursor({
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    // Disable the cursor effect on mobile or touch devices entirely
+    const isTouchDevice = 
+      'ontouchstart' in window || 
+      navigator.maxTouchPoints > 0 || 
+      window.matchMedia("(max-width: 768px)").matches;
+      
+    if (isTouchDevice) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
