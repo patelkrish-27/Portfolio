@@ -8,7 +8,7 @@ import {
   ArrowLeft,
   Globe,
   Server,
-  ShieldCheck,
+  FileText,
   ExternalLink,
   X,
   Maximize2,
@@ -19,33 +19,37 @@ import GreenButton from "@/components/ui/GreenButton";
 import OutlineButton from "@/components/ui/OutlineButton";
 import PillTag from "@/components/ui/PillTag";
 
+const ARCHITECTURE_PDF_URL =
+  "https://drive.google.com/file/d/1brrO8PGsZwUiLVnYo_YDv5bTH2n4y8mU/view?usp=sharing";
+
 const techStack = [
   "React 19",
   "TypeScript",
   "Vite 8",
   "Tailwind CSS 4",
-  "Java 17",
-  "Spring Boot 4",
+  "Java 17 / 21",
+  "Spring Boot 4.0.7",
   "Spring Security (JWT)",
-  "Spring Data JPA",
-  "PostgreSQL (Supabase)",
-  "Redis (Upstash)",
-  "Razorpay",
-  "Thymeleaf",
-  "Gmail SMTP",
+  "Spring Data JPA / Hibernate 7",
+  "PostgreSQL 17 (Supabase)",
+  "Upstash Redis (TLS)",
+  "Razorpay Orders & HMAC",
+  "Thymeleaf + Gmail SMTP",
+  "SpringDoc OpenAPI 3",
+  "Docker (Render)",
   "Vercel",
-  "Render",
 ];
 
 const features = [
   "Movie discovery, search & sorting",
   "7-day showtime & theater filtering",
-  "Email OTP verification & JWT auth",
+  "Email + 6-digit OTP verification & JWT auth",
   "Interactive Regular / Premium / Recliner seat map",
-  "8-minute Redis tentative seat hold",
-  "Razorpay checkout with live countdown timer",
-  "Idempotent payment confirmation",
-  "Styled HTML ticket confirmation emails",
+  "8-minute Redis SETNX tentative seat hold",
+  "HTTP 409 conflict auto-recovery & refresh",
+  "Razorpay checkout with UTC-synced live countdown",
+  "Idempotent payment confirmation (UUID Idempotency-Key)",
+  "Styled HTML e-ticket confirmation emails",
   "Upcoming & past booking history",
   "Admin dashboard & interactive seat-map builder",
 ];
@@ -54,28 +58,40 @@ const problems = [
   "Concurrent users selecting the same cinema seats cause double-booking race conditions",
   "Abandoned checkouts leave seats stuck as unavailable without automatic TTL expiration",
   "Client-side payment callbacks cannot be trusted without server-side signature verification and idempotency",
-  "Theaters need flexible screen layouts with mixed seat tiers (Regular, Premium, Recliner)",
+  "Theaters need flexible screen layouts with mixed seat tiers (Regular, Premium, Recliner) without colliding across showtimes",
 ];
 
 const solutions = [
-  "Two-layer concurrency control: atomic 8-minute Redis locks paired with PostgreSQL pessimistic write locks",
-  "Scheduled cleanup job every 60 seconds releasing expired pending holds back to available",
-  "Server-side Razorpay order creation, HMAC-SHA256 signature verification, and UUID Idempotency-Key replay safety",
-  "Role-based Admin Dashboard with an interactive row/column seat-map builder and async Thymeleaf email tickets",
+  "Two-layer concurrency control: atomic 8-minute Redis SETNX locks with all-or-nothing rollback paired with PostgreSQL PESSIMISTIC_WRITE row locks",
+  "Self-healing @Scheduled reaper running every 60 seconds to cancel expired PENDING holds and restore ShowSeat inventory",
+  "Server-side Razorpay order creation in paise, HMAC-SHA256 signature verification, and unique Idempotency-Key replay safety",
+  "11-table normalized PostgreSQL schema separating physical screen layouts from per-show ShowSeat inventory, plus Admin Seat-Map Builder",
 ];
 
 const architectureHighlights = [
   {
     title: "Two-Layer Seat Locking",
-    desc: "Fast Redis SETNX locks (8-min TTL) prevent seat contention upfront, backed by PostgreSQL pessimistic write locks during payment confirmation.",
+    desc: "Sub-millisecond Redis atomic SETNX locks (seat:lock:<showSeatId>, 8-min TTL) reject concurrent picks with HTTP 409 and roll back partial locks, backed by PostgreSQL SELECT ... FOR UPDATE at payment commit.",
   },
   {
-    title: "Payment Safety & Idempotency",
-    desc: "Orders are created server-side in paise, verified with Razorpay HMAC-SHA256 signatures, and guarded by a per-checkout Idempotency-Key.",
+    title: "Self-Healing Hold Reaper",
+    desc: "A Spring @Scheduled(fixedDelay = 60_000) background job reaps abandoned PENDING bookings older than 8 minutes, restoring ShowSeats to AVAILABLE and marking expired holds CANCELLED.",
   },
   {
-    title: "Non-Blocking Ticket Emails",
-    desc: "Transactional AFTER_COMMIT event listeners trigger @Async Thymeleaf HTML ticket emails via Gmail SMTP without slowing down checkout.",
+    title: "Idempotent Razorpay Payments",
+    desc: "Orders are created server-side in INR paise, verified cryptographically via Razorpay HMAC-SHA256 signatures, and guarded by a unique UUID Idempotency-Key per checkout attempt.",
+  },
+  {
+    title: "11-Table Relational Schema",
+    desc: "Separates physical theater geometry (theaters → screens → seats) from per-show inventory (shows → show_seats) on Supabase PostgreSQL 17 through PgBouncer (?prepareThreshold=0).",
+  },
+  {
+    title: "Non-Blocking Async E-Tickets",
+    desc: "@TransactionalEventListener(phase = AFTER_COMMIT) triggers an @Async Thymeleaf HTML ticket email via Gmail SMTP (:587 STARTTLS) without adding mail latency to checkout.",
+  },
+  {
+    title: "Auth Security & Admin Builder",
+    desc: "Stateless HS256 JWT + BCrypt + 6-digit OTP verification (10m TTL, max 5 attempts), anti-role-spoofing registration, and a role-gated Admin Dashboard with an interactive screen seat-map builder.",
   },
 ];
 
@@ -104,6 +120,12 @@ const screenshots = [
 
 const resources = [
   {
+    icon: FileText,
+    title: "Architecture & Showcase PDF",
+    desc: "8-page system design, ER schema, concurrency & API brief",
+    href: ARCHITECTURE_PDF_URL,
+  },
+  {
     icon: Globe,
     title: "Live Web App",
     desc: "Try the deployed BookMySeat app on Vercel",
@@ -112,20 +134,14 @@ const resources = [
   {
     icon: GithubIcon,
     title: "GitHub Repository",
-    desc: "Full frontend & Spring Boot backend source code",
+    desc: "Full frontend, Spring Boot backend & architecture doc",
     href: "https://github.com/patelkrish-27/bookMySeat",
   },
   {
     icon: Server,
     title: "Swagger API Docs",
-    desc: "Interactive OpenAPI documentation on Render",
+    desc: "Interactive OpenAPI 3 documentation on Render",
     href: "https://bookmyseat-sfjh.onrender.com/docs",
-  },
-  {
-    icon: ShieldCheck,
-    title: "System Architecture & Guide",
-    desc: "Deployment & setup documentation in README",
-    href: "https://github.com/patelkrish-27/bookMySeat/blob/main/README.md",
   },
 ];
 
@@ -185,17 +201,22 @@ export default function BookMySeatPage() {
             August 2026 · Full-Stack Developer
           </p>
           <p className="text-text-muted text-lg leading-relaxed mt-6">
-            BookMySeat is a full-stack cinema ticket booking platform built with React 19,
-            TypeScript, and Spring Boot 4. Users can browse movies, pick showtimes by theater,
-            reserve seats on an interactive multi-tier seat map backed by 8-minute Redis locks,
-            pay via Razorpay with server-side HMAC verification, and receive styled HTML ticket
-            confirmation emails.
+            BookMySeat is a production-deployed cinema ticket booking platform built with a
+            decoupled React 19 + TypeScript SPA on Vercel and a containerized Spring Boot 4.0.7
+            REST API on Render, backed by an 11-table Supabase PostgreSQL 17 schema and Upstash
+            TLS Redis. Engineered for concurrency, it combines 8-minute Redis SETNX holds with
+            PostgreSQL pessimistic row locks, server-side Razorpay HMAC-SHA256 verification with
+            UUID idempotency, and @Async Thymeleaf HTML e-ticket delivery.
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
             <GreenButton href="https://bookmyseat-flax.vercel.app" target="_blank">
               <ExternalLink size={16} />
               Live Demo
             </GreenButton>
+            <OutlineButton href={ARCHITECTURE_PDF_URL} target="_blank">
+              <FileText size={16} />
+              Architecture PDF
+            </OutlineButton>
             <OutlineButton href="https://github.com/patelkrish-27/bookMySeat" target="_blank">
               <GithubIcon size={16} />
               GitHub Repository
@@ -235,7 +256,19 @@ export default function BookMySeatPage() {
 
         {/* Architecture Highlights */}
         <motion.div {...fadeIn} className="mb-16">
-          <h2 className="text-white font-bold text-2xl mb-6">Engineering Highlights</h2>
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <h2 className="text-white font-bold text-2xl">System &amp; Engineering Highlights</h2>
+            <a
+              href={ARCHITECTURE_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
+            >
+              <FileText size={15} />
+              Read 8-Page Architecture Brief
+              <ExternalLink size={14} />
+            </a>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {architectureHighlights.map((item) => (
               <GlassCard key={item.title} className="p-6 h-full">
@@ -270,11 +303,11 @@ export default function BookMySeatPage() {
         <motion.div {...fadeIn} className="mb-16">
           <h2 className="text-white font-bold text-2xl mb-4">My Role</h2>
           <p className="text-text-muted text-lg leading-relaxed">
-            End-to-end architecture, UI/UX design, REST API development, concurrency &amp; payment
-            engineering, and cloud deployment. I designed the PostgreSQL schema, built the Spring
-            Boot backend with Redis distributed locks and Razorpay verification, developed the
-            React + TypeScript frontend, and deployed the full stack across Vercel, Render,
-            Supabase, and Upstash.
+            End-to-end system design, UI/UX implementation, REST API engineering, distributed
+            locking &amp; payment safety, and cloud deployment. I designed the 11-table PostgreSQL
+            schema, built the Spring Boot 4 backend with Redis SETNX locks, Razorpay HMAC
+            verification, and @Async Thymeleaf emails, developed the React 19 + TypeScript SPA,
+            and deployed across Vercel, Docker on Render, Supabase, and Upstash.
           </p>
         </motion.div>
 
@@ -346,15 +379,19 @@ export default function BookMySeatPage() {
         <motion.div {...fadeIn} className="mb-16">
           <p className="text-text-muted text-lg leading-relaxed">
             BookMySeat demonstrates production-grade full-stack engineering — combining
-            race-condition-safe seat locking, idempotent Razorpay payment flows, automated
-            ticket delivery, and an admin control center in a single cohesive cinema booking
-            experience.
+            two-layer race-condition-safe seat locking, idempotent Razorpay payment flows,
+            automated HTML ticket delivery, and an admin control center in a single cohesive
+            cinema booking experience.
           </p>
           <div className="flex flex-wrap gap-4 mt-8">
             <GreenButton href="https://bookmyseat-flax.vercel.app" target="_blank">
               Open Live App
               <ExternalLink size={16} />
             </GreenButton>
+            <OutlineButton href={ARCHITECTURE_PDF_URL} target="_blank">
+              Architecture PDF
+              <ExternalLink size={16} />
+            </OutlineButton>
             <OutlineButton href="https://github.com/patelkrish-27/bookMySeat" target="_blank">
               View GitHub Repository
               <ExternalLink size={16} />

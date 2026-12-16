@@ -125,7 +125,7 @@ export const PROJECTS: Project[] = [
     title: "BookMySeat — Movie Ticket Booking Platform",
     date: "August 2026",
     description:
-      "Full-stack movie ticket booking platform with 8-minute Redis seat locks, Razorpay HMAC-verified payments, async HTML ticket emails, and an admin seat-map builder.",
+      "Production full-stack movie ticket booking platform on an 11-table PostgreSQL schema with 2-layer Redis + pessimistic DB seat locking, idempotent Razorpay payments, async Thymeleaf e-tickets, and an admin seat-map builder.",
     tech: ["React", "TypeScript", "Tailwind CSS", "Spring Boot", "PostgreSQL", "Redis", "Razorpay"],
     github: "https://github.com/patelkrish-27/bookMySeat",
     live: "https://bookmyseat-flax.vercel.app",
@@ -208,7 +208,7 @@ export const TIMELINE = [
     type: "🚀 Project",
     title: "Full-Stack Developer",
     org: "BookMySeat",
-    detail: "Built Spring Boot + React movie ticket booking system with Redis seat locks and Razorpay checkout.",
+    detail: "Engineered a Spring Boot 4 + React 19 cinema booking platform with 8-min Redis SETNX locks, PostgreSQL pessimistic locking, idempotent Razorpay checkout, and async Thymeleaf tickets.",
   },
   {
     date: "Jan 2026",
