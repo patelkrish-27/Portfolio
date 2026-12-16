@@ -121,6 +121,20 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    id: "bookmyseat",
+    title: "BookMySeat — Movie Ticket Booking Platform",
+    date: "August 2026",
+    description:
+      "Full-stack movie ticket booking platform with 8-minute Redis seat locks, Razorpay HMAC-verified payments, async HTML ticket emails, and an admin seat-map builder.",
+    tech: ["React", "TypeScript", "Tailwind CSS", "Spring Boot", "PostgreSQL", "Redis", "Razorpay"],
+    github: "https://github.com/patelkrish-27/bookMySeat",
+    live: "https://bookmyseat-flax.vercel.app",
+    badge: null,
+    image: "/bookmyseat.png",
+    hasDetail: true,
+    altText: "BookMySeat Movie Ticket Booking Platform Homepage",
+  },
+  {
     id: "adani",
     title: "Adani Hack Innovate 2026 — Clinker Optimizer",
     date: "January 2026",
@@ -189,6 +203,13 @@ export const PROJECTS: Project[] = [
 ];
 
 export const TIMELINE = [
+  {
+    date: "Aug 2026",
+    type: "🚀 Project",
+    title: "Full-Stack Developer",
+    org: "BookMySeat",
+    detail: "Built Spring Boot + React movie ticket booking system with Redis seat locks and Razorpay checkout.",
+  },
   {
     date: "Jan 2026",
     type: "🏆 Achievement",
